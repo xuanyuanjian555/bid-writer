@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.log
+crawler_state.json
+heartbeat_state.json
+output/
+data/历史标书/
+.claude/
+test/
