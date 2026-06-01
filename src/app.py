@@ -34,21 +34,24 @@ with st.sidebar:
     st.header("API 配置")
 
     if "api_key" not in st.session_state:
-        st.session_state.api_key = ""
+        st.session_state.api_key = st.secrets.get("DEEPSEEK_API_KEY", "") if hasattr(st, "secrets") else ""
     if "base_url" not in st.session_state:
         st.session_state.base_url = DEFAULT_BASE_URL
     if "model" not in st.session_state:
         st.session_state.model = DEFAULT_MODEL
 
-    api_key = st.text_input(
-        "DeepSeek API Key",
-        type="password",
-        value=st.session_state.api_key,
-        placeholder="sk-xxxxxxxxxxxxxxxx",
-        help="在 platform.deepseek.com 注册获取 API Key",
-    )
-    if api_key:
-        st.session_state.api_key = api_key
+    if st.session_state.api_key:
+        st.success("API Key 已配置")
+    else:
+        api_key = st.text_input(
+            "DeepSeek API Key",
+            type="password",
+            value=st.session_state.api_key,
+            placeholder="sk-xxxxxxxxxxxxxxxx",
+            help="在 platform.deepseek.com 注册获取 API Key",
+        )
+        if api_key:
+            st.session_state.api_key = api_key
 
     base_url = st.text_input(
         "Base URL",
